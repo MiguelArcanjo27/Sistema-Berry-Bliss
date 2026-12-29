@@ -29,6 +29,11 @@ class ApiController extends Controller
     private function permitir($e)
     {
         abort_unless(isset(self::CAMPOS[$e]), 404);
+
+        if ($e === 'produtos' && request()->isMethod('post') && ! request()->filled('id')) {
+            return;
+        }
+
         if ($e !== 'clientes' && ! ($e === 'produtos' && request()->isMethod('get'))) {
             $this->admin();
         }

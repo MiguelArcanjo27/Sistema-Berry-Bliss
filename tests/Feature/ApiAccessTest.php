@@ -171,6 +171,54 @@ class ApiAccessTest extends TestCase
         ]);
     }
 
+    public function test_operator_can_create_a_product_but_cannot_update_or_delete_it(): void
+    {
+        $operator = User::factory()->create(['perfil' => 'operador']);
+
+        $this->actingAs($operator)
+            ->postJson('/api/dados/produtos', [
+                'nome' => 'Novo produto',
+                'categoria' => 'Açaí',
+                'unidade' => 'un',
+                'custo' => 2.50,
+                'venda' => 5.00,
+                'estoque' => 10,
+                'minimo' => 1,
+                'ativo' => 1,
+            ])
+            ->assertOk();
+
+        $productId = DB::table('produtos')->where('nome', 'Novo produto')->value('id');
+
+        $this->assertNotNull($productId);
+        $this->assertDatabaseHas('produtos', [
+            'id' => $productId,
+            'nome' => 'Novo produto',
+            'estoque' => 10,
+        ]);
+
+        $this->actingAs($operator)
+            ->postJson('/api/dados/produtos', [
+                'id' => $productId,
+                'nome' => 'Produto alterado',
+                'custo' => 2.50,
+                'venda' => 5.00,
+                'estoque' => 10,
+                'minimo' => 1,
+                'ativo' => 1,
+            ])
+            ->assertForbidden();
+
+        $this->actingAs($operator)
+            ->deleteJson("/api/dados/produtos/{$productId}")
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('produtos', [
+            'id' => $productId,
+            'nome' => 'Novo produto',
+        ]);
+    }
+
     public function test_sale_and_stock_movement_record_the_authenticated_operator(): void
     {
         $operator = User::factory()->create(['perfil' => 'operador']);
