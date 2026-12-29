@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
   <input id="busca-prod" type="text" placeholder="Buscar produtos..." class="input-dark max-w-sm">
-  <button data-admin-only onclick="abrirModalProd()" class="hidden px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm">+ Novo Produto</button>
+  <button onclick="abrirModalProd()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm">+ Novo Produto</button>
 </div>
 
 <div class="panel overflow-x-auto">

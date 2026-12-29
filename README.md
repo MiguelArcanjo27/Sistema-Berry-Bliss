@@ -98,13 +98,13 @@ O cadastro não é público: sem a chave do servidor, a opção não aparece; ap
 
 ## PWA e identidade visual
 
-O nome padrão é **Egidio** e a logo padrão é a imagem atual em `public/images/logo.webp`. O manifesto é servido por `manifest.webmanifest`; o service worker está em `public/sw.js`.
+O nome padrão é **Berry Bliss** e a logo padrão é a imagem atual em `public/images/logo.webp`. O manifesto é servido por `manifest.webmanifest`; o service worker está em `public/sw.js`.
 
 As opções da marca ficam no `.env`:
 
 ```dotenv
-BRAND_NAME=Egidio
-BRAND_SHORT_NAME=Egidio
+BRAND_NAME="Berry Bliss"
+BRAND_SHORT_NAME="Berry Bliss"
 BRAND_TAGLINE="Gestão da Açaiteria"
 BRAND_LOGO=images/logo.webp
 BRAND_THEME_COLOR="#2c0936"
@@ -121,7 +121,7 @@ Em dispositivos da loja, o domínio precisa resolver para o servidor local mesmo
 
 ## Aplicativo Android (APK)
 
-O projeto inclui um aplicativo Android chamado **Egidio**. Na primeira abertura, informe o endereço HTTPS do servidor local da loja. O aplicativo guarda esse endereço no aparelho e abre a tela de login do sistema; vendas e dados continuam no banco do servidor Laravel. O telefone deve estar conectado à rede Wi-Fi da loja para alcançar um servidor local.
+O projeto inclui um aplicativo Android chamado **Berry Bliss**. Na primeira abertura, informe o endereço HTTPS do servidor local da loja. O aplicativo guarda esse endereço no aparelho e abre a tela de login do sistema; vendas e dados continuam no banco do servidor Laravel. O telefone deve estar conectado à rede Wi-Fi da loja para alcançar um servidor local.
 
 O endereço deve usar HTTPS com certificado confiável no Android. Para uma autoridade certificadora interna, instale o certificado raiz no aparelho. O aplicativo só permite navegação para o mesmo endereço configurado e não aceita HTTP sem criptografia.
 

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'egidio-static-v1';
-const CACHE_PREFIX = 'egidio-static-';
+const CACHE_NAME = 'berry-bliss-static-v1';
+const CACHE_PREFIX = 'berry-bliss-static-';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(self.skipWaiting());

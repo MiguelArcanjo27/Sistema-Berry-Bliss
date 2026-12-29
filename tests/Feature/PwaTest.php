@@ -15,8 +15,8 @@ class PwaTest extends TestCase
         $this->get('/manifest.webmanifest')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/manifest+json')
-            ->assertJsonPath('name', 'Egidio')
-            ->assertJsonPath('short_name', 'Egidio')
+            ->assertJsonPath('name', 'Berry Bliss')
+            ->assertJsonPath('short_name', 'Berry Bliss')
             ->assertJsonPath('start_url', '/login')
             ->assertJsonPath('display', 'standalone')
             ->assertJsonPath('icons.0.type', 'image/webp');
@@ -27,7 +27,7 @@ class PwaTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('rel="manifest" href="/manifest.webmanifest"', false)
-            ->assertSee('Egidio')
+            ->assertSee('Berry Bliss')
             ->assertSee('data-pwa-install', false)
             ->assertSee('assets/app-', false);
 
@@ -37,7 +37,7 @@ class PwaTest extends TestCase
             ->get('/')
             ->assertOk()
             ->assertSee('rel="manifest" href="/manifest.webmanifest"', false)
-            ->assertSee('Egidio')
+            ->assertSee('Berry Bliss')
             ->assertSee('data-pwa-install', false)
             ->assertSee('assets/app-', false);
     }
