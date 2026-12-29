@@ -51,15 +51,18 @@ php artisan key:generate
 
 Configure o banco em `.env`. Para MySQL/MariaDB, ajuste `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD`. Crie previamente o banco e o usuário com permissões adequadas.
 
+Antes do primeiro acesso, configure `ADMIN_SETUP_SECRET` no `.env` com um valor aleatório e privado de pelo menos 32 caracteres.
+
 Depois:
 
 ```powershell
 npm ci
 php artisan migrate
-php artisan app:create-admin
 npm run build
 php artisan serve --host=0.0.0.0 --port=8000
 ```
+
+Abra `http://localhost:8000/login`, escolha **Configurar o primeiro administrador** e informe o mesmo segredo configurado no `.env`, além do nome, e-mail e senha. A opção só aparece enquanto não houver administrador e o segredo tiver pelo menos 32 caracteres.
 
 O comando `serve` é útil para desenvolvimento e testes na LAN; ele não substitui um servidor web e HTTPS confiáveis para a instalação real da PWA. No primeiro acesso, use `http://localhost:8000/login` no próprio servidor. Para outros terminais, configure o servidor web local e o domínio HTTPS da loja.
 
@@ -72,6 +75,7 @@ O comando `serve` é útil para desenvolvimento e testes na LAN; ele não substi
    - `APP_URL` com o endereço HTTPS usado pelos terminais
    - as credenciais do banco de dados
    - `SESSION_SECURE_COOKIE=true`
+   - `ADMIN_SETUP_SECRET` com um segredo aleatório e privado de pelo menos 32 caracteres
 3. Instale as dependências e compile o front-end:
 
    ```powershell
@@ -80,17 +84,17 @@ O comando `serve` é útil para desenvolvimento e testes na LAN; ele não substi
    npm run build
    ```
 
-4. Aplique as migrações no banco correto e crie o primeiro administrador:
+4. Aplique as migrações no banco correto:
 
    ```powershell
    php artisan migrate --force
-   php artisan app:create-admin
    ```
 
-5. Mantenha `storage/` e `bootstrap/cache/` graváveis pelo usuário do servidor web. Não exponha o diretório raiz do projeto; a raiz pública deve ser `public/`.
-6. Faça backup do banco de dados local e proteja o arquivo `.env`.
+5. Abra `https://seu-dominio/login`, escolha **Configurar o primeiro administrador** e informe o segredo configurado no ambiente do servidor, além do nome, e-mail e senha. O formulário usa HTTPS, tem limite de tentativas e deixa de funcionar assim que um administrador é criado.
+6. Depois da criação, remova ou esvazie `ADMIN_SETUP_SECRET` no ambiente e execute `php artisan config:cache` para desabilitar também a chave de configuração. Mantenha `storage/` e `bootstrap/cache/` graváveis pelo usuário do servidor web. Não exponha o diretório raiz do projeto; a raiz pública deve ser `public/`.
+7. Faça backup do banco de dados local e proteja o arquivo `.env`.
 
-`app:create-admin` pede nome, e-mail, senha e confirmação; a senha não é exibida no terminal. O comando recusa criar outro administrador inicial se já existir um. Execute-o apontando para o banco correto. Não existe cadastro público de administrador. Depois da primeira conta, os usuários são administrados pela área **Funcionários & Administradores**.
+O cadastro não é público: sem a chave do servidor, a opção não aparece; após existir um administrador, a rota de configuração retorna 404. Para criar outra conta depois, use a área **Funcionários & Administradores** já autenticado como administrador.
 
 ## PWA e identidade visual
 
@@ -114,6 +118,20 @@ Para instalar:
 - **iPhone/iPad:** abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
 
 Em dispositivos da loja, o domínio precisa resolver para o servidor local mesmo sem internet — por exemplo, com DNS interno do roteador/rede. O certificado HTTPS também precisa ser confiável em cada dispositivo. Um endereço local em HTTP não permite service workers, exceto `localhost` no próprio computador.
+
+## Aplicativo Android (APK)
+
+O projeto inclui um aplicativo Android chamado **Egidio**. Na primeira abertura, informe o endereço HTTPS do servidor local da loja. O aplicativo guarda esse endereço no aparelho e abre a tela de login do sistema; vendas e dados continuam no banco do servidor Laravel. O telefone deve estar conectado à rede Wi-Fi da loja para alcançar um servidor local.
+
+O endereço deve usar HTTPS com certificado confiável no Android. Para uma autoridade certificadora interna, instale o certificado raiz no aparelho. O aplicativo só permite navegação para o mesmo endereço configurado e não aceita HTTP sem criptografia.
+
+Para compilar um APK de teste em Windows, instale JDK 17 e Android SDK (Android API 35), abra o PowerShell na pasta `android/` e execute:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+O arquivo de teste será gerado em `android/app/build/outputs/apk/debug/app-debug.apk`. Para instalar, transfira-o para o Android e autorize a instalação desse arquivo. Esta compilação de depuração serve para testes e instalação direta; publicação na Play Store requer assinatura de lançamento e um Android App Bundle.
 
 ## Sincronização opcional com a hospedagem
 

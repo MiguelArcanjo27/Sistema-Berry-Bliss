@@ -13,6 +13,10 @@
 /.vscode
 /.zed
 /auth.json
+/android/.gradle/
+/android/local.properties
+/android/app/build/
+/android/.idea/
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json

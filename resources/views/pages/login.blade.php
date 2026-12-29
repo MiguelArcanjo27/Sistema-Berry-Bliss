@@ -130,6 +130,10 @@ body.bg-slate-900,
       <button type="button" data-pwa-install class="hidden ml-auto px-3 py-2 rounded-lg bg-purple-700 text-white text-xs font-semibold">Instalar</button>
     </div>
 
+    @if (session('status'))
+      <p class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{{ session('status') }}</p>
+    @endif
+
     <div class="grid grid-cols-2 gap-3 mb-5">
       <button type="button" id="btn-role-operador" onclick="selecionarPerfil('operador')" class="role-card active-op rounded-xl p-3.5 text-left">
         <div class="text-xs font-bold uppercase tracking-wider text-[#4d7d2b]">Funcionário</div>
@@ -161,9 +165,12 @@ body.bg-slate-900,
       </button>
     </form>
 
-    <p class="text-[11px] text-slate-500 mt-5 text-center">
-      Primeira instalação? O responsável deve criar o administrador no servidor com <code>php artisan app:create-admin</code>.
-    </p>
+    @if ($adminSetupAvailable)
+      <p class="mt-5 text-center text-xs text-slate-600">
+        Primeira instalação?
+        <a href="{{ route('administrator.setup') }}" class="font-semibold text-purple-800 underline">Configurar o primeiro administrador</a>
+      </p>
+    @endif
     <p class="text-[11px] text-slate-500 mt-2 text-center">
       Instale pelo menu do navegador. No iPhone/iPad: Compartilhar &gt; Adicionar à Tela de Início.
     </p>

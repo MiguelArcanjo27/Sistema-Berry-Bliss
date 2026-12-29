@@ -11,6 +11,18 @@ class ApiAccessTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_login_error_directs_first_setup_to_the_protected_web_flow(): void
+    {
+        $this->postJson('/api/login', [
+            'email' => 'admin@example.com',
+            'password' => 'SafePassword123',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Nenhuma conta cadastrada. O responsável deve configurar o primeiro administrador pela tela de login.');
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
     public function test_operator_is_forbidden_from_custom_report_dates(): void
     {
         $operator = User::factory()->create(['perfil' => 'operador']);

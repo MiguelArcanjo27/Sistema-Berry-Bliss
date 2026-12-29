@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminSetupController;
 use App\Http\Controllers\Api\SyncImportController;
 use App\Http\Controllers\ApiController as A;
 use App\Http\Controllers\PwaManifestController;
@@ -13,9 +14,11 @@ Route::post('/api/sync/import', [SyncImportController::class, 'store'])
 
 Route::get('/manifest.webmanifest', PwaManifestController::class)->name('pwa.manifest');
 
-Route::get('/login', function () {
-    return auth()->check() ? redirect()->route('dashboard') : view('pages.login');
-})->name('login');
+Route::get('/login', [AdminSetupController::class, 'login'])->name('login');
+Route::get('/setup/administrator', [AdminSetupController::class, 'create'])->name('administrator.setup');
+Route::post('/setup/administrator', [AdminSetupController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('administrator.setup.store');
 
 Route::middleware('auth')->group(function () {
     Route::view('/', 'pages.dashboard')->name('dashboard');

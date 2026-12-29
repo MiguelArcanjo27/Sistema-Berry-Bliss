@@ -20,6 +20,8 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
+    'admin_setup_secret' => env('ADMIN_SETUP_SECRET'),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards

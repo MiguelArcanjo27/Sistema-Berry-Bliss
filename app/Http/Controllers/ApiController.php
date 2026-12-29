@@ -55,7 +55,7 @@ class ApiController extends Controller
         abort_unless(
             DB::table('users')->exists(),
             422,
-            'Nenhuma conta cadastrada. Execute php artisan app:create-admin no servidor para criar o primeiro administrador.'
+            'Nenhuma conta cadastrada. O responsável deve configurar o primeiro administrador pela tela de login.'
         );
         abort_unless(Auth::attempt(['email' => $d['email'], 'password' => $d['password']]), 422, 'E-mail ou senha incorretos.');
         $user = Auth::user();
